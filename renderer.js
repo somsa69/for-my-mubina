@@ -812,7 +812,7 @@
     "        drop = rng.uniform(0.026, 0.040)",
     "        color = mix(color, rgb((255, 255, 255)), 0.92 * np.exp(-(ds ** 2 + du ** 2) / (0.75 * drop) ** 2))",
     "    self._add(path[-1], grids[0], sheet_normals(grids[0]), color, TULIP_M, grids[1], sheet_normals(grids[1]))",
-    "# Abdumannof — high-poly WebGL2 ready"
+    "# From Abdumannof — high-poly WebGL2 ready"
   ];
   var FULL_CODE = SOURCE_LINES.join("\n");
   var START_LINE = 295;
