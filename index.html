@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>For my Mubina</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23050505'/%3E%3Crect x='5' y='3' width='2' height='2' fill='%23ffe6e2'/%3E%3Crect x='9' y='3' width='2' height='2' fill='%23ffe6e2'/%3E%3Crect x='4' y='5' width='8' height='3' fill='%23f67092'/%3E%3Crect x='5' y='8' width='6' height='2' fill='%23ce1e56'/%3E%3Crect x='7' y='10' width='2' height='4' fill='%23709646'/%3E%3Crect x='5' y='11' width='2' height='2' fill='%2374a042'/%3E%3Crect x='9' y='11' width='2' height='2' fill='%2316381a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500;1,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <main class="stage-wrap" id="stage-wrap">
+      <canvas id="stage" aria-label="Интерактивный 3D букет розовых тюльпанов из ASCII-мозаики"></canvas>
+      <noscript>
+        <style>
+          .controls, .sound-prompt, .hud, .code-panel, .dedication { display: none !important; }
+          .noscript-card {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 28px 24px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 42%, rgba(246, 146, 170, 0.14), #080606 62%);
+            color: #f3eae3;
+            font-family: "Inter", system-ui, -apple-system, sans-serif;
+            z-index: 99;
+          }
+          .noscript-title {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 34px;
+            font-weight: 500;
+            line-height: 1.1;
+            color: #fbe6e2;
+            margin: 0;
+          }
+          .noscript-msg {
+            max-width: 320px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: #d6cbc2;
+            margin: 0;
+          }
+          .noscript-hint {
+            max-width: 300px;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #a89b92;
+            margin: 0;
+          }
+        </style>
+        <div class="noscript-card">
+          <p class="noscript-title">For my Mubina</p>
+          <p class="noscript-msg">Встроенный предпросмотр Telegram и «Файлов» на iPhone отключает анимацию и звук.</p>
+          <p class="noscript-hint">Откройте этот файл в Safari / Chrome или по веб-ссылке, чтобы увидеть 3D-букет и услышать музыку.</p>
+        </div>
+      </noscript>
+      <div class="controls" role="toolbar" aria-label="Управление анимацией">
+        <button type="button" id="btn-sound" class="ctrl-btn is-active" aria-pressed="true" title="Включить / выключить музыку (M)">Звук</button>
+        <button type="button" id="btn-replay" class="ctrl-btn" title="Повторить сборку (R)">Повторить</button>
+        <button type="button" id="btn-pause" class="ctrl-btn" aria-pressed="false" title="Пауза / продолжить (Пробел)">Пауза</button>
+        <button type="button" id="btn-code" class="ctrl-btn is-active" aria-pressed="true" aria-controls="code-panel" title="Показать / скрыть код (C)">Код</button>
+      </div>
+      <button type="button" id="sound-prompt" class="sound-prompt is-hidden" aria-label="Нажмите для музыки: Adele — Lovesong"><span class="sp-full">♪ Нажмите для музыки · Adele — Lovesong</span><span class="sp-short">♪ Adele — Lovesong</span></button>
+      <div class="dedication" id="dedication" aria-live="polite">
+        <span class="dedication-aura" aria-hidden="true"></span>
+        <div class="dedication-row">
+          <span class="dedication-rule" aria-hidden="true"></span>
+          <span class="dedication-text" id="dedication-text">For my Mubina</span>
+          <span class="dedication-rule" aria-hidden="true"></span>
+        </div>
+        <span class="dedication-sub">I love you my princess</span>
+      </div>
+      <audio id="bgm" src="lovesong.mp4" loop preload="auto" autoplay playsinline></audio>
+      <div class="hud" id="hud" aria-hidden="true">
+        <div class="hud-stat" id="hud-bloom">tulips 12   bloom   0%</div>
+        <div class="hud-stat" id="hud-letters">letters 0</div>
+      </div>
+    </main>
+
+    <section class="code-panel" id="code-panel" aria-label="Генеративный код букета">
+      <div class="code-scroll" id="code-scroll">
+        <pre class="code-pre"><code id="code-output"></code></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="bouquet.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
